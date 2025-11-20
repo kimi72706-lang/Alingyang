@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Surprise</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+            color: #d63384;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        h1 {
+            font-size: 2.5em; /* Dikurangi untuk mobile */
+            margin-top: 30px; /* Dikurangi margin atas */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .container {
+            position: relative;
+            height: 50vh; /* Dikurangi tinggi untuk mobile */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        button {
+            font-size: 1.2em; /* Dikurangi ukuran font untuk mobile */
+            padding: 12px 24px; /* Dikurangi padding */
+            margin: 15px; /* Dikurangi margin */
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: absolute;
+            min-width: 120px; /* Tambahkan min-width untuk tombol tidak terlalu kecil */
+        }
+        #yes {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+        #no {
+            background: linear-gradient(45deg, #a8e6cf, #ffd3a5);
+            color: #d63384;
+        }
+        .balloon {
+            position: absolute;
+            width: 40px; /* Dikurangi ukuran balon untuk mobile */
+            height: 56px; /* Proporsi dipertahankan */
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #d63384);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+        }
+        .balloon:nth-child(odd) {
+            animation-delay: -2s;
+        }
+        .balloon:nth-child(even) {
+            animation-delay: -4s;
+        }
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -8px; /* Dikurangi panjang tali */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 16px; /* Dikurangi tinggi tali */
+            background: #333;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); } /* Dikurangi jarak mengapung */
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .heart {
+            position: absolute;
+            color: #ff6b6b;
+            font-size: 1.5em; /* Dikurangi ukuran hati jatuh */
+            animation: fall 10s linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Media query untuk layar kecil (mobile) */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em; /* Lebih kecil di mobile */
+                margin-top: 20px;
+            }
+            .container {
+                height: 40vh; /* Lebih pendek di mobile */
+            }
+            button {
+                font-size: 1em; /* Lebih kecil */
+                padding: 10px 20px;
+                margin: 10px;
+            }
+            .balloon {
+                width: 30px; /* Lebih kecil */
+                height: 42px;
+            }
+            .balloon::before {
+                height: 12px; /* Tali lebih pendek */
+            }
+            .heart {
+                font-size: 1.2em; /* Hati jatuh lebih kecil */
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Will You Be My Valentine?</h1>
+    <div class="container">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+    <div class="hearts" id="hearts"></div>
+    <div class="balloon" style="left: 10%; animation-duration: 7s;"></div>
+    <div class="balloon" style="left: 20%; animation-duration: 8s;"></div>
+    <div class="balloon" style="left: 30%; animation-duration: 6s;"></div>
+    <div class="balloon" style="left: 40%; animation-duration: 9s;"></div>
+    <div class="balloon" style="left: 50%; animation-duration: 7s;"></div>
+    <div class="balloon" style="left: 60%; animation-duration: 8s;"></div>
+    <div class="balloon" style="left: 70%; animation-duration: 6s;"></div>
+    <div class="balloon" style="left: 80%; animation-duration: 9s;"></div>
+    <div class="balloon" style="left: 90%; animation-duration: 7s;"></div>
+
+    <script>
+        const yesBtn = document.getElementById('yes');
+        const noBtn = document.getElementById('no');
+        const container = document.querySelector('.container');
+        const heartsContainer = document.getElementById('hearts');
+
+        // Function to move the "No" button randomly
+        function moveNoButton() {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Prevent clicking on "No" button and move it on hover/touch
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton); // Tambahkan untuk touch di mobile
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // "Yes" button click event - Updated message
+        yesBtn.addEventListener('click', () => {
+            alert('let me eyp, meet me at sekolah dumbass');
+        });
+
+        // Generate falling hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 10 + 's';
+            heartsContainer.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        // Create hearts every 500ms
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
